@@ -62,6 +62,9 @@ export const CARDS = [
   { clue: "Son Glasses", answer: "sunglasses" },
 ];
 
+// How many cards the deck holds — the game draws 10 of these per game.
+export const CARD_COUNT = CARDS.length;
+
 // Pick `count` different cards at random, in play order.
 export function drawDeck(count) {
   const pool = [...CARDS];

@@ -189,7 +189,10 @@ kbd {
   font-size: 52px;
   font-weight: 800;
   line-height: 1.15;
+  overflow-wrap: break-word;
 }
+
+noscript p { color: #b3261e; }
 
 .hint-line { margin: 0 0 14px; font-size: 18px; color: #6b5e2e; }
 

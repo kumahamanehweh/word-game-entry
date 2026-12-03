@@ -41,5 +41,9 @@ node serve.ts
 | `game/game.js` | Screens, rounds, timer, feedback |
 | `main.ts` | Hands the game in: copies `game/` + `screenshots/`, writes `dossier.json` |
 
+Screenshots in `screenshots/` are real renders of the game in a browser. Each
+one is taken from a frozen game state via `?shot=start|play|correct|end`
+(see `game.js` `applyShotMode`), so the same shot always shows the same card.
+
 All 48 cards were written for this game. The game name, the words and the
 look are original.

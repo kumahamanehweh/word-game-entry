@@ -230,14 +230,16 @@ function applyShotMode() {
     state.score = 150;
     state.streak = 1;
     $("clue").textContent = currentCard().clue;
-    $("guess-input").value = "chocolate";
+    // A half-typed guess: the player has sounded out the first word so far.
+    $("guess-input").value = firstWord(currentCard().answer);
     paintHud();
     paintTimer();
     return;
   }
   if (shot === "correct") {
     show("play");
-    state.secondsLeft = 21;
+    // 25 seconds left: 100 base + 25×5 speed + 10 streak bonus = +235.
+    state.secondsLeft = 25;
     state.score = 385;
     state.streak = 2;
     state.bestStreak = 2;
@@ -246,6 +248,7 @@ function applyShotMode() {
     $("clue").textContent = card.clue;
     setFeedback(`✅ Yes! “${card.answer}” — +235 points (streak ×2!)`, "good");
     lockCard();
+    paintTimer();
     return;
   }
   if (shot === "end") {
@@ -263,5 +266,14 @@ $("guess-form").addEventListener("submit", onGuess);
 $("btn-hint").addEventListener("click", onHint);
 $("btn-skip").addEventListener("click", onSkip);
 $("btn-next").addEventListener("click", nextCard);
+
+// Keyboard shortcuts while a card is live: H for a hint, S to skip.
+// (Enter submits the guess through the form; typing in the input is untouched.)
+document.addEventListener("keydown", (event) => {
+  if (screens.play.classList.contains("hidden") || state.locked) return;
+  if (event.target === $("guess-input")) return;
+  if (event.key === "h" || event.key === "H") onHint();
+  if (event.key === "s" || event.key === "S") onSkip();
+});
 
 applyShotMode();

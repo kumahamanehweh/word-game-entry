@@ -10,6 +10,10 @@ export const STREAK_BONUS_MAX = 50;
 export const HINT_COST = 25;
 export const SKIPS_PER_GAME = 2;
 
+// The most one card can ever pay: base + a full 30 seconds + the full streak bonus.
+export const MAX_POINTS_PER_CARD =
+  BASE_POINTS + SECONDS_PER_CARD * POINTS_PER_SECOND_LEFT + STREAK_BONUS_MAX;
+
 // Points for a correct guess with `secondsLeft` on the clock and the streak
 // the guess reaches (1 on the first correct answer in a row).
 export function pointsForCorrect(secondsLeft, streakAfter) {
