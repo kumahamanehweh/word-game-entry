@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound Scramble — say it out loud!</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- ============ TITLE / HOW TO PLAY ============ -->
+  <section id="screen-title" class="screen">
+    <p class="kicker">A WORD GAME ABOUT SOUND</p>
+    <h1>Sound Scramble</h1>
+    <p class="tagline">The words look like nonsense.<br>Say them out loud &mdash; they sound like a real phrase!</p>
+
+    <div class="example">
+      <p class="example-label">TRY IT &mdash; READ THIS OUT LOUD:</p>
+      <p class="example-clue">Choke Late Die Scream</p>
+      <p class="example-answer">&hellip; sounds like <strong>chocolate ice cream</strong>!</p>
+    </div>
+
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><strong>Read the silly words out loud.</strong> What real phrase do they sound like?</li>
+        <li><strong>Type your guess</strong> and press <kbd>Enter</kbd> or click <strong>Guess</strong> &mdash; before the 30-second timer runs out.</li>
+        <li><strong>10 cards per game.</strong> Faster answers score more. Streaks earn bonus points.</li>
+        <li><strong>Stuck?</strong> A hint reveals the first word (&minus;25 pts). You get 2 skips per game.</li>
+      </ol>
+    </div>
+
+    <button id="btn-start" class="big-btn" type="button">Start game</button>
+    <p class="fine">10 cards &middot; 30 seconds each &middot; keyboard + mouse &middot; works fully offline</p>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="screen-play" class="screen hidden">
+    <div class="hud">
+      <div class="hud-item"><span class="hud-label">SCORE</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-item"><span class="hud-label">STREAK</span><span id="hud-streak" class="hud-value">&#128293; 0</span></div>
+      <div class="hud-item"><span class="hud-label">CARD</span><span id="hud-card" class="hud-value">1 / 10</span></div>
+      <div class="hud-item"><span class="hud-label">SKIPS</span><span id="hud-skips" class="hud-value">2 left</span></div>
+    </div>
+
+    <div class="timer-wrap">
+      <div id="timer-bar" class="timer-bar"></div>
+      <span id="timer-text" class="timer-text">30</span>
+    </div>
+
+    <p class="prompt-label">READ THIS OUT LOUD &mdash; WHAT DOES IT SOUND LIKE?</p>
+    <p id="clue" class="clue">Choke Late Die Scream</p>
+    <p id="hint-line" class="hint-line hidden">Hint: it starts with &ldquo;<span id="hint-word"></span>&rdquo;</p>
+
+    <form id="guess-form" autocomplete="off">
+      <input id="guess-input" type="text" placeholder="Type the real phrase here&hellip;" aria-label="Your guess">
+      <button id="btn-guess" class="big-btn" type="submit">Guess</button>
+    </form>
+
+    <div class="actions">
+      <button id="btn-hint" class="small-btn" type="button">Hint (&minus;25 pts)</button>
+      <button id="btn-skip" class="small-btn" type="button">Skip card (2 left)</button>
+    </div>
+
+    <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+    <button id="btn-next" class="big-btn hidden" type="button">Next card &rarr;</button>
+  </section>
+
+  <!-- ============ GAME OVER ============ -->
+  <section id="screen-over" class="screen hidden">
+    <p class="kicker">GAME OVER</p>
+    <h1>Round complete!</h1>
+    <div class="results">
+      <div class="result-row"><span>Final score</span><strong id="final-score">0</strong></div>
+      <div class="result-row"><span>Correct answers</span><strong id="final-correct">0 / 10</strong></div>
+      <div class="result-row"><span>Best streak</span><strong id="final-streak">0</strong></div>
+      <div class="result-row"><span>Hints used</span><strong id="final-hints">0</strong></div>
+    </div>
+    <p id="final-message" class="final-message"></p>
+    <button id="btn-again" class="big-btn" type="button">Play again</button>
+  </section>
+
+</main>
+<script type="module" src="./game.js"></script>
+</body>
+</html>
